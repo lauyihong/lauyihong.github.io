@@ -62,7 +62,9 @@
 
   /* header */
   header.hero { padding: 128px 0 56px; border-bottom: 1px solid var(--line5); }
-  .hero-inner { max-width: 896px; }
+  .hero-inner { max-width: none; }
+  .hero-summary { max-width: 896px; }
+  .hero-intro, .hero-clips { min-width: 0; }
   .back { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; margin-bottom: 48px; color: var(--g400); }
   .back span.c { padding: 8px; border: 1px solid var(--g200); border-radius: 999px; display: inline-flex; }
   .back:hover { color: var(--strong); } .back:hover span.c { border-color: var(--strong); }
@@ -157,6 +159,14 @@
   .hero-clips { margin: 28px 0 40px; }
   @media (min-width: 768px) { .hero-clips .clips { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
 
+  @media (min-width: 1100px) {
+    header.hero > .container { max-width: 1440px; padding-left: 64px; padding-right: 64px; }
+    .hero-layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 48px; align-items: start; margin-bottom: 48px; }
+    .hero-intro h1 { font-size: clamp(36px, 3.2vw, 46px); }
+    .hero-clips { margin: 0; }
+    .hero-clips .clips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  }
+
   /* clips */
   .speed { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 20px; }
   .speed button { font: 400 12px/1 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: 0.05em; background: none;
@@ -176,6 +186,13 @@
     .clips.ds.ds-two { grid-template-columns: 1fr 1fr; }
   }
 
+  .hero-clips .evaluation-player { display: block; }
+  .evaluation-player [hidden] { display: none; }
+  .clip-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+  .clip-picker button { min-width: 0; padding: 5px; background: var(--bg); border: 2px solid var(--g200); color: var(--g600); cursor: pointer; text-align: left; font: 400 12px/1.5 Inter, sans-serif; border-radius: 4px; }
+  .clip-picker button[aria-pressed="true"] { border-color: var(--strong); color: var(--strong); background: var(--g100); }
+  .clip-picker img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .clip-picker span { display: block; padding: 6px 2px 2px; }
   footer { padding: 80px 0; }
   .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
   .foot .who { font-weight: 700; letter-spacing: -0.01em; font-size: 18px; }
@@ -216,23 +233,33 @@
   <div class="container">
     <div class="hero-inner">
       <a class="back label" href="/"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg></span>Back to Index</a>
+      <div class="hero-layout">
+      <div class="hero-intro">
       <div class="tags"><span class="tag">#1 on the leaderboard</span><span class="tag">TOWER Challenge 2026</span><span class="tag">Team Sakai</span><span class="tag">Imitation learning</span><span class="tag">Dual-arm manipulation</span><span class="tag">Isaac Sim</span></div>
       <h1>Agent Task Decomposition for Precise Robotic Manipulation</h1>
       <p class="lead">Think slowly at design and training, act fast at run time.</p>
+      </div>
 <section class="hero-clips" id="clips" aria-label="Official evaluation videos">
     <h2>From the official evaluation</h2>
     <p class="muted">Static cameras on top, wrist cameras below. Episodes from variants with 10/10 successes.</p>
     <div class="speed label" role="group" aria-label="Playback speed">Speed
       <button type="button" data-rate="1">1×</button><button type="button" data-rate="2" aria-pressed="true">2×</button><button type="button" data-rate="4">4×</button></div>
-    <div class="clips">
-      <figure class="clip"><video src="media/t13_raxam_v6d.mp4" poster="media/t13_raxam_v6d.jpg" controls muted playsinline preload="none"></video>
+    <div class="clips evaluation-player">
+      <figure class="clip" id="evaluation-0"><video src="media/t13_raxam_v6d.mp4" poster="media/t13_raxam_v6d.jpg" controls muted playsinline preload="none"></video>
         <figcaption><b>T1-3 tower transfer, three layers</b>RAX-AM v6d</figcaption></figure>
-      <figure class="clip"><video src="media/t22_mt3a2.mp4" poster="media/t22_mt3a2.jpg" controls muted playsinline preload="none"></video>
+      <figure class="clip" id="evaluation-1" hidden><video src="media/t22_mt3a2.mp4" poster="media/t22_mt3a2.jpg" controls muted playsinline preload="none"></video>
         <figcaption><b>T2-2 cross-tower transfer</b>π0.5 MT3a2</figcaption></figure>
-      <figure class="clip"><video src="media/t52_raxam_v6d.mp4" poster="media/t52_raxam_v6d.jpg" controls muted playsinline preload="none"></video>
+      <figure class="clip" id="evaluation-2" hidden><video src="media/t52_raxam_v6d.mp4" poster="media/t52_raxam_v6d.jpg" controls muted playsinline preload="none"></video>
         <figcaption><b>T5-2 tower insertion</b>RAX-AM v6d</figcaption></figure>
     </div>
+    <div class="clip-picker" role="group" aria-label="Choose evaluation video">
+      <button type="button" data-clip="0" aria-pressed="true" aria-controls="evaluation-0"><img src="media/t13_raxam_v6d.jpg" alt=""><span>T1-3 · Transfer</span></button>
+      <button type="button" data-clip="1" aria-pressed="false" aria-controls="evaluation-1"><img src="media/t22_mt3a2.jpg" alt=""><span>T2-2 · Cross-tower</span></button>
+      <button type="button" data-clip="2" aria-pressed="false" aria-controls="evaluation-2"><img src="media/t52_raxam_v6d.jpg" alt=""><span>T5-2 · Insertion</span></button>
+    </div>
 </section>
+      </div>
+      <div class="hero-summary">
       <div class="tldr"><div class="label">TL;DR</div>
       <p class="subtitle">Coding agents helped us plan each task offline and build its training data; two small learned
       networks then do the acting, in milliseconds on a CPU. Of the approaches we tried, this scored highest, and Team Sakai
@@ -250,6 +277,7 @@
         <div class="stat"><div class="v">91.93</div><div class="l">Best single submission (RAX-AM v6d)</div></div>
         <div class="stat"><div class="v">91 / 100</div><div class="l">Successful episodes of our best single submission (RAX-AM v6d)</div></div>
         <div class="stat"><div class="v">7 / 10</div><div class="l">Variants at the maximum score of 100, per-variant best (6 / 10 in RAX-AM v6d alone)</div></div>
+      </div>
       </div>
     </div>
   </div>
@@ -513,6 +541,19 @@
   }
   buttons.forEach(function (b) { b.addEventListener('click', function () { setRate(Number(b.dataset.rate)); }); });
   videos.forEach(function (v) { v.addEventListener('play', function () { v.playbackRate = current(); }); });
+  var choices = document.querySelectorAll('.clip-picker button');
+  var panels = document.querySelectorAll('.evaluation-player .clip');
+  choices.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var selected = Number(button.dataset.clip);
+      panels.forEach(function (panel, index) {
+        panel.querySelector('video').pause();
+        panel.hidden = index !== selected;
+      });
+      choices.forEach(function (choice) { choice.setAttribute('aria-pressed', String(choice === button)); });
+      setRate(current());
+    });
+  });
   setRate(2);
 })();
 </script>
