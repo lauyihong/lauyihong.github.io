@@ -153,6 +153,10 @@
   .legend i.dash { border: 1.5px dashed var(--g500); }
   figcaption { font-size: 14px; font-weight: 300; color: var(--g500); margin-top: 8px; }
 
+  /* Evaluation videos lead the project summary. */
+  .hero-clips { margin: 28px 0 40px; }
+  @media (min-width: 768px) { .hero-clips .clips { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+
   /* clips */
   .speed { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 20px; }
   .speed button { font: 400 12px/1 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: 0.05em; background: none;
@@ -215,6 +219,20 @@
       <div class="tags"><span class="tag">#1 on the leaderboard</span><span class="tag">TOWER Challenge 2026</span><span class="tag">Team Sakai</span><span class="tag">Imitation learning</span><span class="tag">Dual-arm manipulation</span><span class="tag">Isaac Sim</span></div>
       <h1>Agent Task Decomposition for Precise Robotic Manipulation</h1>
       <p class="lead">Think slowly at design and training, act fast at run time.</p>
+<section class="hero-clips" id="clips" aria-label="Official evaluation videos">
+    <h2>From the official evaluation</h2>
+    <p class="muted">Static cameras on top, wrist cameras below. Episodes from variants with 10/10 successes.</p>
+    <div class="speed label" role="group" aria-label="Playback speed">Speed
+      <button type="button" data-rate="1">1×</button><button type="button" data-rate="2" aria-pressed="true">2×</button><button type="button" data-rate="4">4×</button></div>
+    <div class="clips">
+      <figure class="clip"><video src="media/t13_raxam_v6d.mp4" poster="media/t13_raxam_v6d.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><b>T1-3 tower transfer, three layers</b>RAX-AM v6d</figcaption></figure>
+      <figure class="clip"><video src="media/t22_mt3a2.mp4" poster="media/t22_mt3a2.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><b>T2-2 cross-tower transfer</b>π0.5 MT3a2</figcaption></figure>
+      <figure class="clip"><video src="media/t52_raxam_v6d.mp4" poster="media/t52_raxam_v6d.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><b>T5-2 tower insertion</b>RAX-AM v6d</figcaption></figure>
+    </div>
+</section>
       <div class="tldr"><div class="label">TL;DR</div>
       <p class="subtitle">Coding agents helped us plan each task offline and build its training data; two small learned
       networks then do the acting, in milliseconds on a CPU. Of the approaches we tried, this scored highest, and Team Sakai
@@ -470,24 +488,6 @@
     <li><b>Lower offline error did not mean better closed-loop behaviour.</b> We saw it repeatedly; offline metrics became gates only.</li>
     <li><b>Read the score weights early.</b> Tasks 4–5 were two thirds of the score, and we started training on them too late.</li>
     <li><b>Freeze earlier.</b> Our last two versions were still queued at the deadline.</li></ul></div>
-</div></div></section>
-
-<section class="sec" id="clips"><div class="container"><div class="sec-grid">
-  <div class="label">Clips</div>
-  <div class="body">
-    <h2>From the official evaluation</h2>
-    <p class="muted">Static cameras on top, wrist cameras below. Episodes from variants with 10/10 successes.</p>
-    <div class="speed label" role="group" aria-label="Playback speed">Speed
-      <button type="button" data-rate="1">1×</button><button type="button" data-rate="2" aria-pressed="true">2×</button><button type="button" data-rate="4">4×</button></div>
-    <div class="clips">
-      <figure class="clip"><video src="media/t13_raxam_v6d.mp4" poster="media/t13_raxam_v6d.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><b>T1-3 tower transfer, three layers</b>RAX-AM v6d</figcaption></figure>
-      <figure class="clip"><video src="media/t22_mt3a2.mp4" poster="media/t22_mt3a2.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><b>T2-2 cross-tower transfer</b>π0.5 MT3a2</figcaption></figure>
-      <figure class="clip"><video src="media/t52_raxam_v6d.mp4" poster="media/t52_raxam_v6d.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><b>T5-2 tower insertion</b>RAX-AM v6d</figcaption></figure>
-    </div>
-  </div>
 </div></div></section>
 
 </main>
